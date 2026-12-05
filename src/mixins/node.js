@@ -57,52 +57,8 @@ function getNodesByRuleName(...ruleNames) {
   return nodes;
 }
 
-function getLastNodeByRuleName(...ruleNames) {
-  let lastNode = null;
-
-  this.backwardsSomeChildNode((childNode) => {
-    const childNodeNonTerminalNode = childNode.isNonTerminalNode();
-
-    if (childNodeNonTerminalNode) {
-      const nonTerminalNode = childNode, ///
-            ruleName = nonTerminalNode.getRuleName(),
-            ruleNamesIncludesRuleName = ruleNames.includes(ruleName);
-
-      if (ruleNamesIncludesRuleName) {
-        lastNode = childNode; ///
-
-        return true;
-      }
-    }
-  });
-
-  return lastNode;
-}
-
-function getFirstNodeByRuleName(...ruleNames) {
-  let firstNode = null;
-
-  this.forwardsSomeChildNode((childNode) => {
-    const childNodeNonTerminalNode = childNode.isNonTerminalNode();
-
-    if (childNodeNonTerminalNode) {
-      const nonTerminalNode = childNode, ///
-            ruleName = nonTerminalNode.getRuleName(),
-            ruleNamesIncludesRuleName = ruleNames.includes(ruleName);
-
-      if (ruleNamesIncludesRuleName) {
-        firstNode = childNode; ///
-
-        return true;
-      }
-    }
-  });
-
-  return firstNode;
-}
-
-function getSingularNodeByRuleName(...ruleNames) {
-  let singularNode = null;
+function getSoleNodeByRuleName(...ruleNames) {
+  let soleNode = null;
 
   const nodes = this.filterChildNode((childNode) => {
           const childNodeNonTerminalNode = childNode.isNonTerminalNode();
@@ -122,10 +78,54 @@ function getSingularNodeByRuleName(...ruleNames) {
   if (nodesLength === 1) {
     const firstNode = first(nodes);
 
-    singularNode = firstNode; ///
+    soleNode = firstNode; ///
   }
 
-  return singularNode;
+  return soleNode;
+}
+
+function getLastNodeByRuleName(...ruleNames) {
+  let lastNode = null;
+
+  this.backwardsSomeChildNode((childNode) => {
+    const childNodeNonTerminalNode = childNode.isNonTerminalNode();
+
+    if (childNodeNonTerminalNode) {
+      const nonTerminalNode = childNode, ///
+            ruleName = nonTerminalNode.getRuleName(),
+            ruleNamesIncludesRuleName = ruleNames.includes(ruleName);
+
+      if (ruleNamesIncludesRuleName) {
+        lastNode = childNode; ///
+      }
+    }
+
+    return true;
+  });
+
+  return lastNode;
+}
+
+function getFirstNodeByRuleName(...ruleNames) {
+  let firstNode = null;
+
+  this.forwardsSomeChildNode((childNode) => {
+    const childNodeNonTerminalNode = childNode.isNonTerminalNode();
+
+    if (childNodeNonTerminalNode) {
+      const nonTerminalNode = childNode, ///
+            ruleName = nonTerminalNode.getRuleName(),
+            ruleNamesIncludesRuleName = ruleNames.includes(ruleName);
+
+      if (ruleNamesIncludesRuleName) {
+        firstNode = childNode; ///
+      }
+    }
+
+    return true;
+  });
+
+  return firstNode;
 }
 
 function getDescendantNodesByRuleName(...ruleNames) {
@@ -150,9 +150,9 @@ const nodeMixins = {
   someTerminalNode,
   getNodeByRuleName,
   getNodesByRuleName,
+  getSoleNodeByRuleName,
   getLastNodeByRuleName,
   getFirstNodeByRuleName,
-  getSingularNodeByRuleName,
   getDescendantNodesByRuleName
 };
 
