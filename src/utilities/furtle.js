@@ -3,6 +3,7 @@
 import { lexerUtilities } from "occam-lexers";
 import { parserUtilities } from "occam-parsers";
 import { eliminateLeftRecursion } from "occam-grammar-utilities";
+import { furtlePrecedenceMap as precedenceMap } from "occam-grammars";
 
 import FurtleLexer from "../furtle/lexer";
 import FurtleParser from "../furtle/parser";
@@ -51,7 +52,7 @@ export function furtleParserFromBNF(Class, bnf) {
 
   let rules;
 
-  rules = rulesFromBNF(bnf);
+  rules = rulesFromBNF(bnf, precedenceMap);
 
   rules = eliminateLeftRecursion(rules);  ///
 
@@ -69,7 +70,7 @@ export function furtleParserFromNothing(Class) {
 
   let rules;
 
-  rules = rulesFromBNF(bnf);
+  rules = rulesFromBNF(bnf, precedenceMap);
 
   rules = eliminateLeftRecursion(rules);  ///
 
@@ -89,7 +90,7 @@ export function furtleParserFromBNFAndStartRuleName(Class, bnf, startRuleName) {
 
   let rules;
 
-  rules = rulesFromBNF(bnf);
+  rules = rulesFromBNF(bnf, precedenceMap);
 
   rules = eliminateLeftRecursion(rules);  ///
 
