@@ -9,7 +9,8 @@ export function customGrammarFromNameAndEntries(name, entries) {
         statementBNF = entries.getStatementBNF(),
         typeVocabulary = entries.getTypeVocabulary(),
         symbolVocabulary = entries.getSymbolVocabulary(),
-        customGrammar = CustomGrammar.fromNameTermBNFStatementBNFTypeVocabularyAndSymbolVocabulary(name, termBNF, statementBNF, typeVocabulary, symbolVocabulary);
+        precedenceRelations = entries.getPrecedenceRelations(),
+        customGrammar = CustomGrammar.fromNameTermBNFStatementBNFTypeVocabularySymbolVocabularyAndPrecedenceRelations(name, termBNF, statementBNF, typeVocabulary, symbolVocabulary, precedenceRelations);
 
   return customGrammar;
 }
