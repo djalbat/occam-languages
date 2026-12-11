@@ -41,9 +41,7 @@ export default class Element {
   }
 
   commit(context) {
-    const recursive = true;
-
-    context = context.commit(recursive);  ///
+    context = context.flatten();
 
     this.context = context;
   }
