@@ -27,11 +27,11 @@ export default class Context {
     this.merge(context);
   }
 
-  flatten() {
+  compress() {
     this.merge(this.context);
 
     const context = (this.context !== null) ?
-                       this.context.flatten() :
+                       this.context.compress() :
                          this;
 
     return context;

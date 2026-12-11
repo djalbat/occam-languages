@@ -41,7 +41,7 @@ export default class Element {
   }
 
   commit(context) {
-    context = context.flatten();
+    context = context.compress();
 
     this.context = context;
   }
