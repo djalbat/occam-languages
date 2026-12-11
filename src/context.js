@@ -1,10 +1,6 @@
 "use strict";
 
-import { jsonUtilities } from "necessary";
-
 import { DOUBLE_SPACE, TRACE_LEVEL, DEBUG_LEVEL, INFO_LEVEL, ERROR_LEVEL, WARNING_LEVEL } from "./constants";
-
-const { isBoolean } = jsonUtilities;
 
 export default class Context {
   constructor(context) {
@@ -23,24 +19,20 @@ export default class Context {
     return depth;
   }
 
-  commit(context, recursive = false) {
-    const contextBoolean = isBoolean(context);
-
-    if (contextBoolean) {
-      recursive = context;  ///
-
-      context = undefined;
-    }
-
+  commit(context) {
     if (context === undefined) {
       context = this.context;
     }
 
     this.merge(context);
+  }
 
-    if (recursive) {
-      context = context.commit(recursive);
-    }
+  flatten() {
+    this.merge(this.context);
+
+    const context = (this.context !== null) ?
+                       this.context.flatten() :
+                         this;
 
     return context;
   }
