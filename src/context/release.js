@@ -542,29 +542,13 @@ export default class ReleaseContext {
     return json;
   }
 
-  static fromLogNameJSONEntriesCallbackAndCustomGrammar(Class, log, name, json, entries, callback, customGrammar) {
-    if (customGrammar === undefined) {
-      customGrammar = callback; ///
-
-      callback = entries; ///
-
-      entries = json; ///
-
-      json = name;  ///
-
-      name = log; ///
-
-      log = Class;  ///
-
-      Class = ReleaseContext; ///
-    }
-
+  static fromLogNameJSONEntriesCallbackAndCustomGrammar(log, name, json, entries, callback, customGrammar) {
     const verifies = false,
           initialised = false,
           fileContexts = [],
           combinedCustomGrammar = null,
           dependencyReleaseContexts = null,
-          releaseContext = new Class(log, name, json, entries, callback, customGrammar, verifies, initialised, fileContexts, combinedCustomGrammar, dependencyReleaseContexts);
+          releaseContext = new ReleaseContext(log, name, json, entries, callback, customGrammar, verifies, initialised, fileContexts, combinedCustomGrammar, dependencyReleaseContexts);
 
     return releaseContext;
   }
